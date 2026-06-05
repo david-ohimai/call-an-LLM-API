@@ -13,9 +13,9 @@ Future<Map<String, String>> loadEnv() async {
   final env = <String, String>{};
   for (final line in lines) {
     if (line.trim().isEmpty || line.startsWith('#')) continue;
-    final parts = line.split('=');
-    if (parts.length == 2) {
-      env[parts[0].trim()] = parts[1].trim();
+    final index = line.indexOf('=');
+    if (index != -1) {
+      env[line.substring(0, index).trim()] = line.substring(index + 1).trim();
     }
   }
   return env;
